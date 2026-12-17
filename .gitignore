@@ -3,7 +3,4 @@ __pycache__/
 *.pyc
 
 # private: correspondence and study notes, not part of the project
-EMAIL_DRAFT.md
-EXPLANATIONS.md
-STATEMENT.md
 archive/
