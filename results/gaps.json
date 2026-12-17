@@ -1,0 +1,14 @@
+{
+  "logreg": {
+    "random_mean": 0.8924716794584668,
+    "scaffold_shuffled_mean": 0.8132923748649576,
+    "scaffold_deterministic": 0.7082312091503268,
+    "drop_random_minus_scaffold": 0.07917930459350919
+  },
+  "random_forest": {
+    "random_mean": 0.9223592497210602,
+    "scaffold_shuffled_mean": 0.8759120679231293,
+    "scaffold_deterministic": 0.7282475490196079,
+    "drop_random_minus_scaffold": 0.04644718179793095
+  }
+}

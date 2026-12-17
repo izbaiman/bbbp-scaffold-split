@@ -1,0 +1,44 @@
+﻿1975 molecules, 76.0% positive
+feature matrix: (1975, 2058)
+1025 distinct Bemis-Murcko scaffolds (51.9% of the molecules are their own scaffold class)
+
+=== test ROC-AUC ===
+        model                  split  n_runs  test_auc_mean  test_auc_std  test_prc_auc_mean  test_pos_rate
+       logreg                 random       5          0.892         0.020              0.954          0.742
+       logreg scaffold_deterministic       1          0.708           NaN              0.721          0.515
+       logreg      scaffold_shuffled       5          0.813         0.057              0.924          0.780
+random_forest                 random       5          0.922         0.014              0.970          0.742
+random_forest scaffold_deterministic       1          0.728           NaN              0.753          0.515
+random_forest      scaffold_shuffled       5          0.876         0.040              0.954          0.780
+
+logreg: random 0.892 -> scaffold 0.813 (drop 0.079); deterministic scaffold split 0.708
+
+random_forest: random 0.922 -> scaffold 0.876 (drop 0.046); deterministic scaffold split 0.728
+
+=== nearest-neighbour Tanimoto similarity, test -> train ===
+random (seed 0)            mean 0.592  median 0.596  83.3% of test molecules have a train neighbour > 0.4
+scaffold (deterministic)   mean 0.428  median 0.390  48.0% of test molecules have a train neighbour > 0.4
+
+=== failure analysis: random_forest, deterministic scaffold split (198 test molecules) ===
+test set is 51.5% positive, train set is 76% positive
+accuracy 0.606, ROC-AUC 0.728
+false positives 63 of 96 negatives (65.6%)
+false negatives 15 of 102 positives (14.7%)
+
+ten most confident mistakes:
+            name  label  pred_prob                                                                                                                                                                                                                                                          smiles
+    piperacillin      1   0.010934                                                                                                                                                                      CCN1CCN(C(=O)N[C@@H](C(=O)N[C@@H]2C(=O)N3[C@@H]2SC(C)(C)[C@@H]3C(=O)O)c2ccccc2)C(=O)C1=O.O
+     ceftriaxone      1   0.016760                                                                                                                                                                             CO/N=C(\C(=O)N[C@@H]1C(=O)N2C(C(=O)O)=C(CSc3nc(=O)c(=O)[nH]n3C)CS[C@H]12)c1csc(N)n1
+rolitetracycline      1   0.020955                                                                                                                                                             CN(C)[C@@H]1C(=O)/C(=C(/O)NCN2CCCC2)C(=O)[C@@]2(O)C(=O)C3=C(O)c4c(O)cccc4[C@@](C)(O)[C@H]3C[C@@H]12
+    cefoperazone      1   0.047222                                                                                                                                                                 CCN1CCN(C(=O)N[C@@H](C(=O)N[C@@H]2C(=O)N3C(C(=O)O)=C(CSc4nnnn4C)CS[C@H]23)c2ccc(O)cc2)C(=O)C1=O
+     Ceftazidime      1   0.056885                                                                                                                                                                        CC(C)(O/N=C(\C(=O)N[C@@H]1C(=O)N2C(C(=O)[O-])=C(C[n+]3ccccc3)CS[C@H]12)c1csc(N)n1)C(=O)O
+     mequitazine      0   0.935049                                                                                                                                                                                                                             c1ccc2c(c1)Sc1ccccc1N2CC1CN2CCC1CC2
+      Plicamycin      1   0.102407 CO[C@H](C(=O)[C@@H](O)[C@@H](C)O)[C@@H]1Cc2cc3cc(O[C@H]4C[C@@H](O[C@H]5C[C@@H](O)[C@H](O)[C@@H](C)O5)[C@H](O)[C@@H](C)O4)c(C)c(O)c3c(O)c2C(=O)[C@H]1O[C@H]1C[C@@H](O[C@H]2C[C@@H](O[C@H]3C[C@](C)(O)[C@H](O)[C@@H](C)O3)[C@H](O)[C@@H](C)O2)[C@H](O)[C@@H](C)O1
+  Phenylbutazone      0   0.867133                                                                                                                                                                                                                           CCCCC1C(=O)N(c2ccccc2)N(c2ccccc2)C1=O
+      loratadine      0   0.861106                                                                                                                                                                                                                    CCOC(=O)N1CCC(=C2c3ccc(Cl)cc3CCc3cccnc32)CC1
+    clotrimazole      0   0.858035                                                                                                                                                                                                                          Clc1ccccc1C(c1ccccc1)(c1ccccc1)n1ccnc1
+
+test scaffold classes with 3+ molecules: 0 of 198; worst of them:
+  (none)
+
+figure written to C:\Users\izba_iman\Documents\New folder\moliculer\results\random_vs_scaffold.png
